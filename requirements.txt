@@ -1,0 +1,7 @@
+# Core dependencies for WAE on LatentBench-Robo Track 1
+# Install PyTorch matching your CUDA version first, then:
+#   pip install -r requirements.txt
+# Also clone LatentLab (https://github.com/WayneJin0918/LatentLab) and install its MuJoCo/robosuite env dependencies.
+torch>=2.1
+numpy>=1.24
+transformers>=4.40

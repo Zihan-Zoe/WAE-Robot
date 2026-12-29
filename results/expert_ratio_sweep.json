@@ -1,0 +1,47 @@
+{
+  "benchmark": "LatentLab Controlled Anti-Collapse Backbone \u2014 Expert to Random Data Sweep (Table 3)",
+  "seeds": [
+    42,
+    123,
+    2026
+  ],
+  "metric_notes": "Linear probe cube-state R^2 on frozen latents and closed-loop success rate of the 1-Frame BPTT policy (3 seeds).",
+  "sweep": [
+    {
+      "expert_share_pct": 100,
+      "wae_cube_r2": 0.847,
+      "one_frame_bptt_cube_r2": 0.749,
+      "delta_r2": 0.098,
+      "one_frame_bptt_sr": 100.0,
+      "wae_erank": 3.2,
+      "one_frame_bptt_erank": 3.91
+    },
+    {
+      "expert_share_pct": 50,
+      "wae_cube_r2": 0.755,
+      "one_frame_bptt_cube_r2": 0.659,
+      "delta_r2": 0.096,
+      "one_frame_bptt_sr": 58.3,
+      "wae_erank": 3.28,
+      "one_frame_bptt_erank": 3.15
+    },
+    {
+      "expert_share_pct": 15,
+      "wae_cube_r2": 0.736,
+      "one_frame_bptt_cube_r2": 0.608,
+      "delta_r2": 0.128,
+      "one_frame_bptt_sr": 2.8,
+      "wae_erank": 3.68,
+      "one_frame_bptt_erank": 3.05
+    },
+    {
+      "expert_share_pct": 0,
+      "wae_cube_r2": 0.715,
+      "one_frame_bptt_cube_r2": 0.578,
+      "delta_r2": 0.137,
+      "one_frame_bptt_sr": 0.0,
+      "wae_erank": 11.97,
+      "one_frame_bptt_erank": 10.5
+    }
+  ]
+}
