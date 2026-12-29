@@ -24,7 +24,7 @@ Instead of pushing latents toward an isotropic Gaussian (`SIGReg` / `VICReg`) or
 
 **Key highlights:**
 - **#1 on `LatentBench-Robo` Track 1 from scratch (`8.4M` params):** `79.5%` weighted success (`67.1%` OOD) in the official leaderboard submission, and `78.1%` in this open-source Pure Euclidean MSE release — ahead of every pretrained and regularized entry, with `0/30` collapsed runs and `100%` safety compliance.
-- **Millisecond control from one checkpoint:** `5.3 ms` per step for **1-Shot** single-pass readout (`79.4%` PR #4 / `77.8%` Pure Euclidean) and `9.5 ms` for **Flow-Steer** (`79.5%` / `78.1%`), `4×` faster than `JAM-Small` (`21.8 ms`).
+- **Millisecond control from one checkpoint:** `5.3 ms` per step for **1-Shot** single-pass readout (`79.4%` PR #4 / `77.8%` Pure Euclidean), `4×` faster than `JAM-Small` (`21.8 ms`), and `9.5 ms` for **Flow-Steer** (`79.5%` / `78.1%`).
 - **One shared hyperparameter set across all 10 tasks:** no per-task tuning, no regularizer, no EMA teacher, no pixel decoder.
 
 ---
