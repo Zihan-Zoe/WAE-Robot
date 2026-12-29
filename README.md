@@ -57,6 +57,8 @@ python scripts/run_wae_robo_euclidean.py \
   --quick
 ```
 
+The quick mode (`900` transitions, `260` updates, one seed) only checks that the pipeline runs end to end; its success rates are not comparable to the full protocol, and Flow-Steer typically needs the full training budget.
+
 Full 10-task × 3-seed benchmark (`2,400` transitions/task, `540` updates, seeds `42, 123, 2026`, `< 2 hours` on a single RTX 6000 Ada):
 
 ```bash
