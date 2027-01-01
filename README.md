@@ -1,4 +1,4 @@
-# WAE-Robot: Action-Anchored JEPA World Models for Real-Time Embodied Control
+# WAE-R1: Action-Anchored World Models for Real-Time Embodied Control
 
 [![Leaderboard](https://img.shields.io/badge/LatentBench--Robo_Track_1-%231_(79.5%25)-2A9D8F?style=for-the-badge)](https://github.com/WayneJin0918/LatentLab)
 [![Pure Euclidean](https://img.shields.io/badge/Open--Source_Euclidean-78.1%25_(%231)-1858A0?style=for-the-badge)](#latentbench-robo-track-1)
@@ -8,19 +8,19 @@
 **Zihan Jin**, **Shawn Li**, **Dongze Ye**, **Yuehan Qin**, **Yue Zhao**, **Defu Cao**  
 *University of Southern California* · Contact: `zihanjin@usc.edu`
 
-> Official code and verified results for **WAE Technical Report: Action-Anchored JEPA World Models for Real-Time Embodied Control** (December 2026).
+> Official code and verified results for **WAE-R1: Action-Anchored World Models for Real-Time Embodied Control** (technical report, December 2026).
 
 ---
 
 <p align="center">
-  <img src="assets/fig_overview.png" alt="WAE Technical Report Results at a Glance" width="100%">
+  <img src="assets/fig_overview.png" alt="WAE-R1 results at a glance" width="100%">
 </p>
 
 ## Overview
 
-**World-Anchored Encoders (WAE)** is a decoder-free JEPA world model for real-time robot control trained end to end from random initialization with **no distributional regularizer (`lambda_reg = 0`)**, **no EMA teacher**, and **no visual pretraining**.
+**WAE-R1** is a decoder-free JEPA world model, built on World-Anchored Encoders (WAE), for real-time robot control trained end to end from random initialization with **no distributional regularizer (`lambda_reg = 0`)**, **no EMA teacher**, and **no visual pretraining**.
 
-Instead of pushing latents toward an isotropic Gaussian (`SIGReg` / `VICReg`) or importing a large pretrained visual backbone, WAE anchors its encoder through the robot's own executed actions: one shared bidirectional masked Transformer (from [VAJP](https://github.com/Zihan-Zoe/VA-Joint-Predictor)) predicts masked actions from visible frames that include what each action caused. A collapsed encoder cannot predict actions that vary across states, while the unregularized latent space stays free to keep the low-dimensional, non-convex geometry of the physical workspace.
+Instead of pushing latents toward an isotropic Gaussian (`SIGReg` / `VICReg`) or importing a large pretrained visual backbone, WAE-R1 anchors its encoder through the robot's own executed actions: one shared bidirectional masked Transformer (from [VAJP](https://github.com/Zihan-Zoe/VA-Joint-Predictor)) predicts masked actions from visible frames that include what each action caused. A collapsed encoder cannot predict actions that vary across states, while the unregularized latent space stays free to keep the low-dimensional, non-convex geometry of the physical workspace.
 
 **Key highlights:**
 - **#1 on `LatentBench-Robo` Track 1 from scratch (`8.4M` params):** `79.5%` weighted success (`67.1%` OOD) in the official leaderboard submission, and `78.1%` in this open-source Pure Euclidean MSE release — ahead of every pretrained and regularized entry, with `0/30` collapsed runs and `100%` safety compliance.
@@ -46,7 +46,7 @@ pip install -r requirements.txt
 git clone https://github.com/WayneJin0918/LatentLab.git external/LatentLab
 ```
 
-### 2. Run WAE (Pure Euclidean MSE) on `LatentBench-Robo` Track 1
+### 2. Run WAE-R1 (Pure Euclidean MSE) on `LatentBench-Robo` Track 1
 
 Fast 1-seed smoke check on a single task:
 
@@ -105,10 +105,10 @@ Using plain unnormalized Euclidean MSE aligns the robotic release with standard 
 
 | Rank | Method | Visual Encoder | Simple (5T) | Hard (5T) | **Weighted SR** | **OOD** | Latency |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1** | **WAE (Flow-Steer)** | from scratch | `97.2%` | **`65.0%`** | **`79.5%`** | **`67.1%`** | `9.49 ms` |
-| **2** | **WAE (1-Shot)** | from scratch | **`97.8%`** | `64.4%` | `79.4%` | **`67.1%`** | `5.26 ms` |
-| — | **WAE (Flow-Steer)**† (Pure Euclidean) | from scratch | `96.1%` | `63.3%` | `78.1%` | `62.5%` | `9.61 ms` |
-| — | **WAE (1-Shot)**† (Pure Euclidean) | from scratch | `96.1%` | `62.8%` | `77.8%` | `62.9%` | `5.34 ms` |
+| **1** | **WAE-R1 (Flow-Steer)** | from scratch | `97.2%` | **`65.0%`** | **`79.5%`** | **`67.1%`** | `9.49 ms` |
+| **2** | **WAE-R1 (1-Shot)** | from scratch | **`97.8%`** | `64.4%` | `79.4%` | **`67.1%`** | `5.26 ms` |
+| — | **WAE-R1 (Flow-Steer)**† (Pure Euclidean) | from scratch | `96.1%` | `63.3%` | `78.1%` | `62.5%` | `9.61 ms` |
+| — | **WAE-R1 (1-Shot)**† (Pure Euclidean) | from scratch | `96.1%` | `62.8%` | `77.8%` | `62.9%` | `5.34 ms` |
 | 3 | `JAM-Small` | pretrained `DINOv3-S` | `74.4%` | `63.9%` | `68.6%` | `59.2%` | `21.8 ms` |
 | 4 | `GramReg-WAM` | scratch + GramReg | `56.1%` | `50.0%` | `52.7%` | `44.2%` | `7.00 ms` |
 | 5 | `GramReg-WAM` (+MPC) | scratch + GramReg | `57.2%` | `48.3%` | `52.3%` | `46.2%` | `13.2 ms` |
@@ -161,7 +161,7 @@ WAE-Robot/
 ├── LICENSE
 ├── requirements.txt
 ├── scripts/
-│   ├── run_wae_robo_euclidean.py               # Open-source Pure Euclidean MSE WAE runner (LatentBench-Robo Track 1)
+│   ├── run_wae_robo_euclidean.py               # Open-source Pure Euclidean MSE WAE-R1 runner (LatentBench-Robo Track 1)
 │   └── reproduce_tables.py                     # Reproduces & asserts Tables 1, 2, 3, and per-task breakdowns
 ├── results/
 │   ├── README.md
@@ -183,7 +183,7 @@ If you find this repository or technical report useful, please cite:
 
 ```bibtex
 @misc{jin2026waerobot,
-  title={WAE Technical Report: Action-Anchored JEPA World Models for Real-Time Embodied Control},
+  title={WAE-R1: Action-Anchored World Models for Real-Time Embodied Control},
   author={Zihan Jin and Shawn Li and Dongze Ye and Yuehan Qin and Yue Zhao and Defu Cao},
   year={2026},
   howpublished={Technical Report},
